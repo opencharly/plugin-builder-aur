@@ -27,9 +27,10 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // NewMeta advertises the builder:aur capability + the plugin's self-contained CUE schema
 // (via sdk.NewMeta → BuildCapabilities), compiled standalone and failing loudly if broken.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.182.0400",
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "builder", Word: builderWord, InputDef: "#AurBuilderInput"}},
-		schemaFS)
+		schemaFS,
+	)
 }
 
 type provider struct{ pb.UnimplementedProviderServer }
